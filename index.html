@@ -268,7 +268,7 @@ body{background:linear-gradient(180deg,#ffffff 0%,#fffdf8 18%,#fffaf1 38%,#fdf3e
 <div class="rail" id="railGatos"></div></section>
 
 <section class="reveal"><div class="split">
-<div class="pic"><img src="img/loja.jpg" alt="Gato com peitoral rosa" loading="lazy"></div>
+<div class="pic"><img src="img/loja.jpg" alt="Gato com peitoral rosa" loading="eager"></div>
 <div class="txt" style="background:#f6e3ee"><h2>Veja a pata na loja</h2>
 <p>Experimente tamanhos, veja as cores ao vivo e fale connosco antes de comprar.</p>
 <p class="addr">Av. Julius Nyerere 1234, Maputo<br>Segunda a sábado, 8h–18h</p>
@@ -277,9 +277,9 @@ body{background:linear-gradient(180deg,#ffffff 0%,#fffdf8 18%,#fffaf1 38%,#fdf3e
 
 <section id="espaco" class="espaco reveal"><div class="sec-head"><div><h2>O espaço pata</h2><p class="sub">Uma loja clara para experimentar tamanhos, ver cores ao vivo e passear entre prateleiras com o seu cão ou gato.</p></div></div>
 <div class="espaco-grid">
-<div class="espaco-main"><img src="img/espaco-loja.jpg" alt="Interior da loja pata com prateleiras de acessórios para cães e gatos" loading="lazy"></div>
+<div class="espaco-main"><img src="img/espaco-loja.jpg" alt="Interior da loja pata com prateleiras de acessórios para cães e gatos" loading="eager"></div>
 <div class="espaco-side">
-<div class="espaco-corredor"><img src="img/espaco-corredor.jpg" alt="Corredor claro da loja pata com prateleiras" loading="lazy"></div>
+<div class="espaco-corredor"><img src="img/espaco-corredor.jpg" alt="Corredor claro da loja pata com prateleiras" loading="eager"></div>
 <div class="espaco-info"><h3>Venha conhecer</h3><p>Peitorais, coleiras, trelas, camas, tigelas e brinquedos organizados para escolher sem pressa.</p><p class="addr">Av. Julius Nyerere 1234, Maputo<br>Segunda a sábado, 8h–18h</p><a class="btn light" href="#contacto">Como chegar</a></div>
 </div></div>
 <div class="video-pata"><video src="https://videos.pexels.com/video-files/5473758/5473758-hd_1920_1080_24fps.mp4" poster="img/video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dois cães felizes a correr"></video><div class="video-cap">Passeios novos, cães felizes</div></div>
@@ -293,7 +293,7 @@ body{background:linear-gradient(180deg,#ffffff 0%,#fffdf8 18%,#fffaf1 38%,#fdf3e
 <div class="txt" style="background:#dcead9"><h2>Junte-se à matilha</h2>
 <p>Crie conta para encomendar mais rápido, ver o histórico e receber novidades e descontos.</p>
 <div><button class="btn" onclick="openAccount()">Criar conta</button></div></div>
-<div class="pic"><img src="img/matilha.jpg" alt="Gato a descansar na cama vermelha" loading="lazy"></div></div></section>
+<div class="pic"><img src="img/matilha.jpg" alt="Gato a descansar na cama vermelha" loading="eager"></div></div></section>
 
 <section id="brincar" class="reveal"><div class="sec-head"><div><h2>Brincar o dia todo</h2><p class="sub">Brinquedos resistentes para gastar energia em casa e no parque.</p></div>
 <div class="arrows"><button onclick="scrollRail('railBrincar',-1)">←</button><button onclick="scrollRail('railBrincar',1)">→</button></div></div>
@@ -389,7 +389,7 @@ const fmt=n=>n.toLocaleString('pt-MZ')+' MT';
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pata_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('pata_'+k,JSON.stringify(v))}};
 let cart=store.get('cart',[]),user=store.get('user',null),orders=store.get('orders',[]),users=store.get('users',[]),msgs=store.get('msgs',[]);
-function card(p){return `<article class="card" onclick="openProduct(${p.id})"><div class="ph" style="background:${p.bg}"><span class="badge">Promo</span><img loading="lazy" src="${p.img}" alt="${p.name}"></div>
+function card(p){return `<article class="card" onclick="openProduct(${p.id})"><div class="ph" style="background:${p.bg}"><span class="badge">Promo</span><img loading="eager" src="${p.img}" alt="${p.name}"></div>
 <div class="bd"><h3>${p.name}</h3><p class="ds">${p.ds}</p><div class="price"><s>${fmt(p.old)}</s>${fmt(p.price)}</div>
 <div class="row"><span style="font-weight:800;font-size:12.5px;color:#8a7f6e">Ver detalhes</span><button class="add" onclick="event.stopPropagation();addCart(${p.id},'${p.sizes[0]}',1)">Adicionar</button></div></div></article>`}
 [['railCaes','caes'],['railGatos','gatos'],['railKits','kits'],['railBrincar','brincar']].forEach(([r,c])=>$(r).innerHTML=PRODUCTS.filter(p=>p.cat===c).map(card).join(''));
