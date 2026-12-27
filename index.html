@@ -233,7 +233,7 @@ body{background:linear-gradient(180deg,#ffffff 0%,#fffdf8 18%,#fffaf1 38%,#fdf3e
 .video-pata video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;background:#fff}
 .video-cap{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);color:#3a2113;border-radius:99px;padding:10px 17px;font-weight:900;box-shadow:0 12px 28px rgba(58,33,19,.18)}
 @media(max-width:820px){.badge{top:30px;left:26px}#caes,#gatos,#kits,#brincar{margin:22px 10px 0;padding:32px 16px 24px;border-radius:36px}.espaco{margin:24px 10px 0;padding:34px 16px 26px;border-radius:38px}.espaco-grid{grid-template-columns:1fr}.espaco-main{min-height:300px;border-radius:110px 110px 30px 30px}.espaco-corredor{min-height:360px}.video-pata{border-radius:34px 100px 34px 100px}.video-pata video{aspect-ratio:16/10}.espaco::before{font-size:42px}}
-</style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style></head><body>
+</style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style><style id="fix20261227e">@media(max-width:760px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.reveal{transition-duration:.45s!important;transition-delay:0s!important}#clipper,#clipperTrail,#clipperSoundBtn{display:none!important}}html,body{overflow-x:hidden!important}img{max-width:100%}</style></head><body>
 <div class="top">Entrega em Maputo e Matola · 20% de desconto em toda a loja esta semana</div>
 <header>
 <button class="icobtn burger" onclick="toggleDrawer()" aria-label="Menu">☰</button>
@@ -252,7 +252,7 @@ body{background:linear-gradient(180deg,#ffffff 0%,#fffdf8 18%,#fffaf1 38%,#fdf3e
 <p style="margin-top:20px;font-weight:700;color:#6f675c;font-size:13px">Av. Julius Nyerere 1234, Maputo<br>Seg–Sáb, 8h–18h</p></div>
 
 <main id="topo">
-<div class="hero"><img src="img/hero.jpg" alt="Cão com peitoral colorido" fetchpriority="high"></div>
+<div class="hero"><img loading="lazy" decoding="async" src="img/hero.jpg" alt="Cão com peitoral colorido" fetchpriority="high"></div>
 <div class="hero-intro reveal in"><h1>Comece o ano com passeios novos.</h1>
 <p>Peitorais, coleiras e trelas confortáveis para cães e gatos. 20% de desconto em toda a loja.</p>
 <div class="hero-btns"><a class="btn" href="#caes">Comprar para cães</a><a class="btn pink" href="#gatos">Comprar para gatos</a></div></div>
@@ -282,7 +282,7 @@ body{background:linear-gradient(180deg,#ffffff 0%,#fffdf8 18%,#fffaf1 38%,#fdf3e
 <div class="espaco-corredor"><img src="img/espaco-corredor.jpg" alt="Corredor claro da loja pata com prateleiras" loading="lazy" decoding="async"></div>
 <div class="espaco-info"><h3>Venha conhecer</h3><p>Peitorais, coleiras, trelas, camas, tigelas e brinquedos organizados para escolher sem pressa.</p><p class="addr">Av. Julius Nyerere 1234, Maputo<br>Segunda a sábado, 8h–18h</p><a class="btn light" href="#contacto">Como chegar</a></div>
 </div></div>
-<div class="video-pata"><video src="https://videos.pexels.com/video-files/5473758/5473758-hd_1920_1080_24fps.mp4" poster="img/video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dois cães felizes a correr"></video><div class="video-cap">Passeios novos, cães felizes</div></div>
+<div class="video-pata"><video src="https://videos.pexels.com/video-files/5473758/5473758-hd_1920_1080_24fps.mp4" poster="img/video-poster.jpg" data-autoplay="1" muted loop playsinline preload="metadata" aria-label="Dois cães felizes a correr"></video><div class="video-cap">Passeios novos, cães felizes</div></div>
 </section>
 
 <section id="kits" class="reveal"><div class="sec-head"><div><h2>Kits de passeio mais amados</h2><p class="sub">Peitoral e trela combinados, prontos a sair.</p></div>
@@ -347,7 +347,7 @@ body{background:linear-gradient(180deg,#ffffff 0%,#fffdf8 18%,#fffaf1 38%,#fdf3e
 </g></svg></div></div>
 <div class="overlay" id="ov"><div class="sheet" id="sheet"></div></div>
 
-<script src="img-1.js?v=20261227d"></script><script src="img-2.js?v=20261227d"></script><script src="supabase.js?v=20261227d"></script>
+<script src="img-1.js?v=20261227e"></script><script defer src="img-2.js?v=20261227e"></script><script src="supabase.js?v=20261227e"></script>
 <script>
 (function(){
   ['IMG','MEDIA'].forEach(function(v){var parts=window[v+'_PARTS'];if(parts){window[v]=window[v]||{};Object.keys(parts).forEach(function(k){window[v][k]=parts[k].join('');});}});
@@ -403,7 +403,7 @@ function closeOv(){$('ov').classList.remove('open');document.body.style.overflow
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
 let cur=null,curSize='',curQty=1;
 function openProduct(id){cur=PRODUCTS.find(p=>p.id===id);curSize=cur.sizes[0];curQty=1;renderProduct()}
-function renderProduct(){show(`<div class="pdetail"><div class="ph" style="background:${cur.bg}"><img src="${cur.img}" alt="${cur.name}"></div>
+function renderProduct(){show(`<div class="pdetail"><div class="ph" style="background:${cur.bg}"><img loading="lazy" decoding="async" src="${cur.img}" alt="${cur.name}"></div>
 <div><span class="badge" style="position:static;background:#f6d9e4">Promo</span><h3 style="margin-top:10px">${cur.name}</h3>
 <p style="color:#6f675c;font-weight:600">${cur.ds}. Material resistente, fácil de limpar e pensado para uso diário.</p>
 <div class="price" style="font-size:20px;margin:14px 0"><s>${fmt(cur.old)}</s>${fmt(cur.price)}</div>
@@ -417,7 +417,7 @@ function updateDot(){const n=cart.reduce((a,c)=>a+c.qty,0);$('cartDot').style.di
 updateDot();
 function cartTotal(){return cart.reduce((a,c)=>a+PRODUCTS.find(p=>p.id===c.id).price*c.qty,0)}
 function openCart(){if(!cart.length){show(`<h3>Encomenda</h3><p style="font-weight:600;color:#6f675c;margin-top:8px">Ainda não escolheu produtos.</p><button class="btn wfull" onclick="closeOv();document.getElementById('caes').scrollIntoView()">Ver produtos</button>${orderHistory()}`);return}
-show(`<h3>A sua encomenda</h3>${cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<div class="citem"><img src="${p.img}"><div><b>${p.name}</b><br><small style="font-weight:700;color:#8a7f6e">Tamanho ${c.size} · x${c.qty}</small><br><b>${fmt(p.price*c.qty)}</b></div><button class="rm" onclick="cart.splice(${i},1);store.set('cart',cart);updateDot();openCart()">Retirar</button></div>`}).join('')}
+show(`<h3>A sua encomenda</h3>${cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<div class="citem"><img loading="lazy" decoding="async" src="${p.img}"><div><b>${p.name}</b><br><small style="font-weight:700;color:#8a7f6e">Tamanho ${c.size} · x${c.qty}</small><br><b>${fmt(p.price*c.qty)}</b></div><button class="rm" onclick="cart.splice(${i},1);store.set('cart',cart);updateDot();openCart()">Retirar</button></div>`}).join('')}
 <div class="total"><span>Total</span><span>${fmt(cartTotal())}</span></div>
 <button class="btn pink wfull" onclick="checkout()">Continuar para pagamento</button>${orderHistory()}`)}
 function orderHistory(){const mine=user?orders.filter(o=>o.email===user.email):[];if(!mine.length)return'';
@@ -471,7 +471,7 @@ msgs.unshift({name:$('msName').value,contact:$('msContact').value,text:$('msText
 show(`<div style="text-align:center;padding:16px 0"><div style="font-size:40px">✓</div><h3>Mensagem enviada</h3><p style="font-weight:600;color:#6f675c;margin:9px 0 16px">Obrigado. Respondemos em horário de loja.</p><button class="btn" onclick="closeOv()">Fechar</button></div>`)}
 function openSearch(){show(`<h3>Pesquisar</h3><input id="q" placeholder="Peitoral, trela, cama, gato..." oninput="doSearch(this.value)" style="margin-top:12px"><div class="searchres" id="sres"></div>`);setTimeout(()=>$('q').focus(),60)}
 function doSearch(q){q=q.toLowerCase().trim();const r=q?PRODUCTS.filter(p=>(p.name+' '+p.ds+' '+p.cat).toLowerCase().includes(q)):[];
-$('sres').innerHTML=r.length?r.map(p=>`<article class="card" style="flex:none" onclick="openProduct(${p.id})"><div class="ph"><img src="${p.img}"></div><div class="bd"><h3>${p.name}</h3><div class="price">${fmt(p.price)}</div></div></article>`).join(''):(q?'<p style="font-weight:700;color:#6f675c">Sem resultados. Tente outra palavra.</p>':'')}
+$('sres').innerHTML=r.length?r.map(p=>`<article class="card" style="flex:none" onclick="openProduct(${p.id})"><div class="ph"><img loading="lazy" decoding="async" src="${p.img}"></div><div class="bd"><h3>${p.name}</h3><div class="price">${fmt(p.price)}</div></div></article>`).join(''):(q?'<p style="font-weight:700;color:#6f675c">Sem resultados. Tente outra palavra.</p>':'')}
 const TEXTS={trocas:['Trocas e devoluções','Trocamos tamanhos em 7 dias na loja, com o produto sem uso e a referência da encomenda. Produtos com defeito são trocados ou reembolsados.'],
 entregas:['Entregas','Entregamos em Maputo e Matola em 24–48h úteis. Confirmamos por telefone antes da entrega.'],
 privacidade:['Privacidade','Usamos os seus dados apenas para processar encomendas e responder a mensagens. Não vendemos dados a terceiros.'],
@@ -555,4 +555,15 @@ update();})();
  sync();
 })();
 </script>
-</body></html>
+<script id="fix20261227e">(function(){
+function M(){return window.IMG||(typeof IMG!=='undefined'?IMG:null)}
+function scan(){var m=M();document.querySelectorAll('img[src],video[poster]').forEach(function(el){var s=el.getAttribute('src');if(m&&s&&m[s]&&s!==m[s])el.src=m[s];var p=el.getAttribute('poster');if(m&&p&&m[p])el.poster=m[p];if(el.tagName==='VIDEO'&&s&&window.MEDIA&&MEDIA[s]&&el.src!==MEDIA[s])el.src=MEDIA[s];});}
+var n=0,t=setInterval(function(){scan();if(++n>50)clearInterval(t)},400);
+window.addEventListener('load',function(){scan();setTimeout(scan,800);});
+document.addEventListener('DOMContentLoaded',function(){
+ scan();
+ var vids=document.querySelectorAll('video');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});}else if(v.pause)v.pause();});},{threshold:.15});vids.forEach(function(v){io.observe(v)});}
+ setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*1.2)el.classList.add('in')});},1600);
+});
+})();</script></body></html>
